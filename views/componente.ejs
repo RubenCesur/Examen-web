@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <title>Document</title>
+</head>
+<body>
+    <header class="header-component">
+        <h1>Pokedex</h1>
+        <p>Enciclopedia Pokemon Completa</p>
+        <nav>
+          <ul>
+            <% tipos.forEach(tipo => { %>
+            <li><a href="/tipo/<%= tipo %>"><%= tipo %></a></li>
+            <% }) %>
+          </ul>
+        </nav>
+      </header>
+      <main class="contenedor-detalle">
+        <article>
+
+          <h1><%= pokemon.nombre %> <small><%= pokemon.numero %></small></h1>
+          <p class="intro"><%= pokemon.tipo.join(', ') %></p>
+          <img src="<%= pokemon.imagen %>" alt="<%= pokemon.nombre %>" />
+          <div class="contenido"><%- pokemon.descripcion %></div>
+        </article>
+        <a href="/">Volver a la pokedex</a>
+      </main>
+      <footer class="footer">
+        <p>Rubén Torres</p>
+      </footer>
+</body>
+</html>
